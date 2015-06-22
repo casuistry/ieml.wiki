@@ -153,6 +153,10 @@ Where "test" is your database name, and "collection1" is your collection name. T
 
 Install Node.js v0.12.4 (or other versions). Then follow instructions [here](http://cwbuecheler.com/web/tutorials/2014/restful-web-app-node-express-mongodb/). There is one deviation from the example, and it is that instead of "Monk", "mongoskin" is used. This is the driver for the database. Some examples for mongoskin are [here](http://www.hacksparrow.com/mongoskin-tutorial-with-examples.html).
 
+You need to do the following:
+
+`npm install mongoskin`
+
 The web application was created under:
 
 `C:\webapp\myapp\app `
