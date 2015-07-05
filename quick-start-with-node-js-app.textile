@@ -3,13 +3,13 @@
 
 \git\ieml\Resources\Node.js folder
 
-and run:
+- run:
 npm install
 npm start
 
+
+- go to http:\\localhost:8080  
+
 for convenience, run npm install nodemon
 and start your app with nodemon start
-
-go to http:\\localhost:8080  
-
 This will restart your app any time you change the code.
