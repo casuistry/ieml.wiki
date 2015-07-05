@@ -11,5 +11,3 @@ the password can be obtained from the properties of the cartridge on web admin
 4. To run commands when port forwarding is enabled, run 
 mongo admin --username admin --password cExDpdDbxd_P
 
-
-TODO: there are some issues which have to be sorted out. It could be caused by the fact I am using mongo 3 locally against 2.4 remote
