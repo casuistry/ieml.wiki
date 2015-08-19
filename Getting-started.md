@@ -57,8 +57,10 @@ Results in:
 
 Create an index:
 
-`> db.ieml.createIndex( { "ieml" : 1, "terms.lang" : 1 }, { unique: true, sparse:`
- `true } )`
+`> use db3
+db.terms.createIndex( { "IEML" : 1, "FR" : 1, "EN" : 1 }, { unique: true, sparse:true } )`
+
+
 
 Results in:
 
