@@ -15,7 +15,7 @@ Data is saved under ieml.json using the following basic schema:
 
 with this index as shown from the mongo shell command db.terms.getIndexes()
 
-[
+    [
         {
                 "v" : 1,
                 "key" : {
@@ -36,7 +36,7 @@ with this index as shown from the mongo shell command db.terms.getIndexes()
                 "ns" : "db3.terms",
                 "sparse" : true
         }
-]
+    ]
 
 Value of "IEML", "FR" and "EN" is unique in the collection.
 
