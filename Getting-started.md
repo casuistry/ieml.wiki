@@ -2,15 +2,16 @@
 
 Data is saved under ieml.json using the following basic schema:
 
-``{ ``
-``"_id" : ObjectId("55d20d7a72066f4bfa3680ca"), ``
-``"IEML" : "t.a.-k.a.-'", ``
-``"FR" : "fonction publique", ``
-``"EN" : "public service", ``
-``"PARADIGM" : "0", ``
-``"LAYER" : "3", ``
-``"CLASS" : "4" ``
-``}``
+
+    { 
+      "_id" : ObjectId("55d20d7a72066f4bfa3680ca"), 
+      "IEML" : "t.a.-k.a.-'", 
+      "FR" : "fonction publique", 
+      "EN" : "public service", 
+      "PARADIGM" : "0", 
+      "LAYER" : "3", 
+      "CLASS" : "4" 
+    }
 
 with this index as shown from the mongo shell command db.terms.getIndexes()
 
