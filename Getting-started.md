@@ -1,22 +1,43 @@
 # Data
 
-Data is saved under ieml.db.csv and ieml.json using the following schema:
+Data is saved under ieml.json using the following basic schema:
 
-`{
-        "ieml" : "S:B:T:.",
-        "terms" : [
-                {
-                        "lang" : "FR",
-                        "means" : "something"
+{ 
+"_id" : ObjectId("55d20d7a72066f4bfa3680ca"), 
+"IEML" : "t.a.-k.a.-'", 
+"FR" : "fonction publique", 
+"EN" : "public service", 
+"PARADIGM" : "0", 
+"LAYER" : "3", 
+"CLASS" : "4" 
+}
+
+with this index as shown from the mongo shell command db.terms.getIndexes()
+
+[
+        {
+                "v" : 1,
+                "key" : {
+                        "_id" : 1
                 },
-                {
-                        "lang" : "EN",
-                        "means" : "somethingElse"
-                }
-        ]
-}`
+                "name" : "_id_",
+                "ns" : "db3.terms"
+        },
+        {
+                "v" : 1,
+                "unique" : true,
+                "key" : {
+                        "IEML" : 1,
+                        "FR" : 1,
+                        "EN" : 1
+                },
+                "name" : "IEML_1_FR_1_EN_1",
+                "ns" : "db3.terms",
+                "sparse" : true
+        }
+]
 
-Value of "ieml" will be unique in the collection, and values of terms.lang will be unique in the terms array.
+Value of "IEML", "FR" and "EN" is unique in the collection.
 
 # Database
 
@@ -28,11 +49,11 @@ Value of "ieml" will be unique in the collection, and values of terms.lang will 
 ### Create a database
 From mongo shell:
 
-`> use index_tests`
+`> use db3`
 
 Results in:
 
-`switched to db index_tests`
+`switched to db db3`
 
 Check it:
 
@@ -43,13 +64,13 @@ Results in:
 `local  0.078GB`
 `test   0.078GB`
 
-Our database index_tests does not show up yet, you need to put something in it first! 
+Our database index_tests does not show up yet, you need to put something in it first! Otherwise it will show up as: `db3  0.078GB`
 
 ### Populate database
 
 Create a collection:
 
-`db.createCollection("collection1", { capped: false, autoIndexId: true } )`							  
+`db.createCollection("terms", { capped: false, autoIndexId: true } )`							  
 
 Results in:
 
@@ -59,7 +80,6 @@ Create an index:
 
 `> use db3
 db.terms.createIndex( { "IEML" : 1, "FR" : 1, "EN" : 1 }, { unique: true, sparse:true } )`
-
 
 
 Results in:
@@ -73,8 +93,7 @@ Results in:
 
 Add a document:
 
-`> db.ieml.insert( { ieml: "S:B:T:.", terms: [{lang:"FR",means:"something"},{lang`
-`:"EN",means:"somethingElse"}]  } )`
+`> db.terms.insert({ ... })`
 
 Results in:
 
@@ -82,13 +101,11 @@ Results in:
 
 Verify it:
 
-`> db.ieml.find()`
+`> db.terms.find()`
 
 Results in:
 
-`{ "_id" : ObjectId("5586d428199577a223cb319f"), "ieml" : "S:B:T:.", "terms" : [`
-`{ "lang" : "FR", "means" : "something" }, { "lang" : "EN", "means" : "somethingE`
-`lse" } ] }`
+`{ ... }`
 
 Check the database again:
 
@@ -96,14 +113,13 @@ Check the database again:
 
 Results in:
 
-`index_tests  0.078GB`
+`db3          0.078GB`
 `local        0.078GB`
 `test         0.078GB`
 
 Check if we can add the same document:
 
-`> db.ieml.insert( { ieml: "S:B:T:.", terms: [{lang:"FR",means:"something"},{lang`
-`:"EN",means:"somethingElse"}]  } )`
+`> db.terms.insert( { ... } )`
 
 Results in:
 
@@ -111,7 +127,7 @@ Results in:
         `"nInserted" : 0,`
         `"writeError" : {`
                 `"code" : 11000,`
-                `"errmsg" : "**E11000 duplicate key error index: index_tests.ieml**.$`
+                `"errmsg" : "**E11000 duplicate key error index: db3.terms**.$`
 `ieml_1_terms.lang_1 dup key: { : \"S:B:T:.\", : \"EN\" }"`
         `}`
 `})`
@@ -124,32 +140,33 @@ So we cannot add blatantly obvious duplicates. One of the to-do tasks is to test
 2. Add an index to your database
 3. Use the ieml.json file in the following command:
 
-`C:\Program Files\MongoDB\Server\3.0\bin>mongoimport --db test --collection collection1 --file C:\Users\casuistry\Desktop\IEML\Architecture\ieml.json` 
+`C:\Program Files\MongoDB\Server\3.0\bin>mongoimport --db db3 --collection terms --file C:\Users\casuistry\Desktop\IEML\Architecture\ieml.json` 
 
-Where "test" is your database name, and "collection1" is your collection name. These can be whatever you choose, and not necessarily the names in this example. This results in:
+Where "db3" is your database name, and "terms" is your collection name. These can be whatever you choose, and not necessarily the names in this example. This results in:
 
-`> db.collection1.stats()`
-`{`
-        `"ns" : "test.collection1",`
-        `"count" : 2312,`
-        `"size" : 568208,`
-        `"avgObjSize" : 245,`
-        `"numExtents" : 4,`
-        `"storageSize" : 696320,`
-        `"lastExtentSize" : 524288,`
-        `"paddingFactor" : 1,`
-        `"paddingFactorNote" : "paddingFactor is unused and unmaintained in 3.0.`
-`It remains hard coded to 1.0 for compatibility only.",`
-        `"userFlags" : 1,`
-        `"capped" : false,`
-        `"nindexes" : 2,`
-        `"totalIndexSize" : 335216,`
-        `"indexSizes" : {`
-                `"_id_" : 89936,`
-                `"ieml_1_terms.lang_1" : 245280`
-        `},`
-        `"ok" : 1`
-`}`
+`> db.terms.stats()`
+`{
+        "ns" : "db3.terms",
+        "count" : 2312,
+        "size" : 547968,
+        "avgObjSize" : 237,
+        "numExtents" : 4,
+        "storageSize" : 696320,
+        "lastExtentSize" : 524288,
+        "paddingFactor" : 1,
+        "paddingFactorNote" : "paddingFactor is unused and unmaintained in 3.0.
+It remains hard coded to 1.0 for compatibility only.",
+        "userFlags" : 1,
+        "capped" : false,
+        "nindexes" : 2,
+        "totalIndexSize" : 359744,
+        "indexSizes" : {
+                "_id_" : 89936,
+                "IEML_1_FR_1_EN_1" : 269808
+        },
+        "ok" : 1
+}
+`
 
 # Node.js and Express.js
 
@@ -165,21 +182,17 @@ The web application was created under:
 
 Express creates the whole framework for you which includes all the files you need to show a "hello world" application. To read from the database and display on the browser, the following files need to be created or modified (from root C:\webapp\myapp\app):
 
-1. views\layout.jade
-2. views\index.jade
-3. public\stylesheets\style.css
-4. public\javascripts\global.js
+1. views\layout.jade               [not used as of Aug 21]
+2. views\index.jade                [not used as of Aug 21]
+3. public\stylesheets\style.css    [not used as of Aug 21]
+4. public\javascripts\global.js    [not used as of Aug 21]
 5. app.js
 6. routes\ieml.js
+7. \views directory                [as of Aug 21]
+8. \public directory               [as of Aug 21]
 
 ### Run it!
 
 If all works as advertised, you should be able to see something on:
 
-`http://localhost:3000/`
-
-# Notes
-
-This uses JQuery and loads everything as soon as the DOM is created (on first page load). Probably not what we want to do.
-
-Although there are links on the displayed page, they do not work yet.
+`http://localhost:8080/material`
