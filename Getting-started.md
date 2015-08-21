@@ -146,7 +146,7 @@ So we cannot add blatantly obvious duplicates. One of the to-do tasks is to test
 Where "db3" is your database name, and "terms" is your collection name. These can be whatever you choose, and not necessarily the names in this example. This results in:
 
 `> db.terms.stats()`
-`{
+    {
         "ns" : "db3.terms",
         "count" : 2312,
         "size" : 547968,
@@ -156,7 +156,7 @@ Where "db3" is your database name, and "terms" is your collection name. These ca
         "lastExtentSize" : 524288,
         "paddingFactor" : 1,
         "paddingFactorNote" : "paddingFactor is unused and unmaintained in 3.0.
-It remains hard coded to 1.0 for compatibility only.",
+         It remains hard coded to 1.0 for compatibility only.",
         "userFlags" : 1,
         "capped" : false,
         "nindexes" : 2,
@@ -166,8 +166,7 @@ It remains hard coded to 1.0 for compatibility only.",
                 "IEML_1_FR_1_EN_1" : 269808
         },
         "ok" : 1
-}
-`
+    }
 
 # Node.js and Express.js
 
