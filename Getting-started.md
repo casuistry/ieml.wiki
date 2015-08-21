@@ -124,14 +124,14 @@ Check if we can add the same document:
 
 Results in:
 
-`WriteResult({`
-        `"nInserted" : 0,`
-        `"writeError" : {`
-                `"code" : 11000,`
-                `"errmsg" : "**E11000 duplicate key error index: db3.terms**.$`
-`ieml_1_terms.lang_1 dup key: { : \"S:B:T:.\", : \"EN\" }"`
-        `}`
-`})`
+    WriteResult({
+        "nInserted" : 0,
+        "writeError" : {
+                "code" : 11000,
+                "errmsg" : "**E11000 duplicate key error index: db3.terms**.$
+                            ieml_1_terms.lang_1 dup key: { : \"S:B:T:.\", : \"EN\" }"
+        }
+    })
 
 So we cannot add blatantly obvious duplicates. One of the to-do tasks is to test if the data will indeed be unique...
 
@@ -146,7 +146,8 @@ So we cannot add blatantly obvious duplicates. One of the to-do tasks is to test
 Where "db3" is your database name, and "terms" is your collection name. These can be whatever you choose, and not necessarily the names in this example. This results in:
 
 `> db.terms.stats()`
-    {
+
+     {
         "ns" : "db3.terms",
         "count" : 2312,
         "size" : 547968,
@@ -166,7 +167,7 @@ Where "db3" is your database name, and "terms" is your collection name. These ca
                 "IEML_1_FR_1_EN_1" : 269808
         },
         "ok" : 1
-    }
+     }
 
 # Node.js and Express.js
 
