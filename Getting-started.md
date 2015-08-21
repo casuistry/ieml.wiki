@@ -133,7 +133,7 @@ Results in:
         }
     })
 
-So we cannot add blatantly obvious duplicates. One of the to-do tasks is to test if the data will indeed be unique...
+So we cannot add blatantly obvious duplicates. 
 
 ### Import data to database
 
